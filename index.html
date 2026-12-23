@@ -1,200 +1,89 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Menu for Tiff Kopitiam: Malaysian mains, snacks, drinks and side dishes.">
-    <title>TIFF KOPITIAM MENU</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@700&display=swap">
-    <style>
-        body {
-            margin: 0;
-            padding: 0;
-            font-family: 'Montserrat', sans-serif;
-            background: linear-gradient(to right, #f8f9fa, #ecf0f1);
-            color: #333;
-        }
-
-        .container {
-            max-width: 900px;
-            margin: 50px auto;
-            padding: 40px;
-            background: rgba(255, 255, 255, 0.8);
-            border-radius: 15px;
-            backdrop-filter: blur(8px);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-            text-align: center;
-        }
-
-        h1 a {
-            font-family: 'Playfair Display', serif;
-            text-decoration: none;
-            font-size: 40px;
-            color: #34495e;
-            font-weight: 700;
-            transition: all 0.3s ease-in-out;
-        }
-
-        h1 a:hover {
-            color: #e67e22;
-        }
-
-        h1 a:active {
-            transform: scale(0.98);
-        }
-
-        h2 {
-            font-size: 24px;
-            color: #e67e22;
-            border-left: 5px solid #e67e22;
-            padding-left: 15px;
-            margin-top: 40px;
-            font-weight: 600;
-        }
-
-        .menu-item {
-            display: flex;
-            align-items: center;
-            padding: 15px;
-            margin-bottom: 10px;
-            background: rgba(255, 255, 255, 0.6);
-            border-radius: 12px;
-            transition: all 0.4s ease-in-out;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-            backdrop-filter: blur(5px);
-        }
-
-        .menu-item:hover {
-            transform: scale(1.05);
-            background: linear-gradient(135deg, #ffffff, #f9e79f);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
-        }
-
-        .menu-item img {
-            width: 85px;
-            height: 85px;
-            object-fit: cover;
-            border-radius: 12px;
-            border: 2px solid #e67e22;
-        }
-
-        .menu-text {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex: 1;
-            padding: 0 20px;
-        }
-
-        .menu-name {
-            font-size: 18px;
-            font-weight: 600;
-            color: #2c3e50;
-        }
-
-        .menu-price {
-            font-size: 18px;
-            font-weight: 700;
-            color: #e67e22;
-            transition: color 0.3s;
-        }
-
-        .menu-item:hover .menu-price {
-            color: #d35400;
-        }
-
-        @media (max-width: 600px) {
-            .menu-item {
-                flex-direction: column;
-                align-items: center;
-                text-align: center;
-                padding: 20px;
-            }
-
-            .menu-text {
-                flex-direction: column;
-                gap: 8px;
-                padding-top: 10px;
-            }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiff Kopitiam</title>
+<meta name="description" content="Menu of Tiff Kopitiam. Tap a dish and the bill adds itself up in pencil on the marble table.">
+<meta name="theme-color" content="#7fb09a">
+<link rel="icon" href="images/icon.webp">
+<link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-    <div class="container">
-        <h1>
-            <a href="./">
-                TIFF KOPITIAM MENU
-            </a>
-        </h1>
+<header class="wall">
+  <h1><img src="images/sign.webp" width="1120" height="270" alt="Tiff Kopitiam"></h1>
+</header>
 
-        <h2>Main Course</h2>
-        <section class="menu-item">
-            <img src="images/nasilemak.png" alt="Nasi Lemak Special">
-            <div class="menu-text">
-                <span class="menu-name">Nasi Lemak Special</span>
-                <span class="menu-price">RM 9.50</span>
-            </div>
-        </section>
-        <section class="menu-item">
-            <img src="images/chickenrice.png" alt="Hainanese Chicken Rice">
-            <div class="menu-text">
-                <span class="menu-name">Hainanese Chicken Rice</span>
-                <span class="menu-price">RM 8.50</span>
-            </div>
-        </section>
+<main class="table">
+  <div class="menu">
+    <section class="course" style="--card:#ffe08a">
+      <h2>Main Course</h2>
+      <ul>
+        <li><button class="dish" type="button" data-id="nasilemak" data-price="950">
+          <img src="images/nasilemak.webp" width="640" height="480" alt="">
+          <span class="card"><span class="name">Nasi Lemak Special</span> <span class="price">RM 9.50</span></span>
+        </button></li>
+        <li><button class="dish" type="button" data-id="chickenrice" data-price="850">
+          <img src="images/chickenrice.webp" width="640" height="480" alt="">
+          <span class="card"><span class="name">Hainanese Chicken Rice</span> <span class="price">RM 8.50</span></span>
+        </button></li>
+      </ul>
+    </section>
+    <section class="course" style="--card:#f8c3b4">
+      <h2>Appetizer</h2>
+      <ul>
+        <li><button class="dish" type="button" data-id="kayatoast" data-price="400">
+          <img src="images/kayatoast.webp" width="640" height="480" alt="">
+          <span class="card"><span class="name">Kaya Toast</span> <span class="price">RM 4.00</span></span>
+        </button></li>
+        <li><button class="dish" type="button" data-id="currypuff" data-price="350">
+          <img src="images/currypuff.webp" width="640" height="480" alt="">
+          <span class="card"><span class="name">Curry Puff</span> <span class="price">RM 3.50</span></span>
+        </button></li>
+      </ul>
+    </section>
+    <section class="course" style="--card:#cfe3b0">
+      <h2>Beverages</h2>
+      <ul>
+        <li><button class="dish" type="button" data-id="tehtarik" data-price="350">
+          <img src="images/tehtarik.webp" width="640" height="480" alt="">
+          <span class="card"><span class="name">Teh Tarik</span> <span class="price">RM 3.50</span></span>
+        </button></li>
+        <li><button class="dish" type="button" data-id="kopio" data-price="250">
+          <img src="images/kopio.webp" width="640" height="480" alt="">
+          <span class="card"><span class="name">Kopi O</span> <span class="price">RM 2.50</span></span>
+        </button></li>
+      </ul>
+    </section>
+    <section class="course" style="--card:#bfdcea">
+      <h2>Side Dish</h2>
+      <ul>
+        <li><button class="dish" type="button" data-id="egg" data-price="200">
+          <img src="images/egg.webp" width="640" height="480" alt="">
+          <span class="card"><span class="name">Fried Egg</span> <span class="price">RM 2.00</span></span>
+        </button></li>
+        <li><button class="dish" type="button" data-id="sambal" data-price="300">
+          <img src="images/sambal.webp" width="640" height="480" alt="">
+          <span class="card"><span class="name">Sambal Anchovies</span> <span class="price">RM 3.00</span></span>
+        </button></li>
+      </ul>
+    </section>
+  </div>
 
-        <h2>Appetizer</h2>
-        <section class="menu-item">
-            <img src="images/kayatoast.png" alt="Kaya Toast">
-            <div class="menu-text">
-                <span class="menu-name">Kaya Toast</span>
-                <span class="menu-price">RM 4.00</span>
-            </div>
-        </section>
-        <section class="menu-item">
-            <img src="images/currypuff.png" alt="Curry Puff">
-            <div class="menu-text">
-                <span class="menu-name">Curry Puff</span>
-                <span class="menu-price">RM 3.50</span>
-            </div>
-        </section>
+  <aside class="bill" id="bill" aria-labelledby="bill-title" tabindex="-1">
+    <h2 id="bill-title">Your order</h2>
+    <p class="hint">Tap a dish. I’ll add it up here.</p>
+    <ul class="lines"></ul>
+    <p class="sum" hidden><span>Total</span> <strong>RM 0.00</strong></p>
+    <button class="wipe" type="button" hidden>Wipe the table</button>
+    <button class="undo" type="button" hidden>Bring it back</button>
+    <img class="pencil" src="images/pencil.webp" width="560" height="77" alt="">
+  </aside>
+</main>
 
-        <h2>Beverages</h2>
-        <section class="menu-item">
-            <img src="images/tehtarik.png" alt="Teh Tarik">
-            <div class="menu-text">
-                <span class="menu-name">Teh Tarik</span>
-                <span class="menu-price">RM 3.50</span>
-            </div>
-        </section>
-        <section class="menu-item">
-            <img src="images/teho.png" alt="Kopi O">
-            <div class="menu-text">
-                <span class="menu-name">Kopi O</span>
-                <span class="menu-price">RM 2.50</span>
-            </div>
-        </section>
-
-        <h2>Side Dish</h2>
-        <section class="menu-item">
-            <img src="images/egg.png" alt="Fried Egg">
-            <div class="menu-text">
-                <span class="menu-name">Fried Egg</span>
-                <span class="menu-price">RM 2.00</span>
-            </div>
-        </section>
-        <section class="menu-item">
-            <img src="images/sambal.png" alt="Sambal Anchovies">
-            <div class="menu-text">
-                <span class="menu-name">Sambal Anchovies</span>
-                <span class="menu-price">RM 3.00</span>
-            </div>
-        </section>
-    </div>
+<a class="tab" href="#bill" hidden><span class="tab-n"></span><b class="tab-sum"></b></a>
+<p class="sr" role="status"></p>
+<noscript><style>.hint{display:none}</style></noscript>
+<script src="script.js"></script>
 </body>
-
 </html>
